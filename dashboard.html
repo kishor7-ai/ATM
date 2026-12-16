@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Dashboard | NovaBank</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            background: #081321;
+            color: #f4f7fb;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 75px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #203044;
+            background: #0c1a2a;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            background: #a6f3d0;
+            color: #09251c;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+        }
+
+        .brand-light {
+            color: #a6f3d0;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .status {
+            color: #a6f3d0;
+            font-size: 12px;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid #34465a;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #24364a;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 45px 25px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #91a2b6;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 22px;
+        }
+
+        .balance-card {
+            background: linear-gradient(130deg, #174d47, #102f39 65%, #172c46);
+            border: 1px solid #326b61;
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 230px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-card::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid #ffffff20;
+            border-radius: 50%;
+            right: -60px;
+            top: -70px;
+        }
+
+        .balance-label {
+            color: #c3e4dc;
+            font-size: 14px;
+        }
+
+        .balance-amount {
+            font-family: 'Manrope', sans-serif;
+            font-size: 38px;
+            font-weight: 800;
+            margin: 18px 0;
+        }
+
+        .account-info {
+            color: #c3e4dc;
+            font-size: 13px;
+        }
+
+        .account-info strong {
+            display: block;
+            margin-top: 7px;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .card-chip {
+            position: absolute;
+            right: 30px;
+            bottom: 30px;
+            font-size: 34px;
+        }
+
+        .info-card {
+            background: #111f30;
+            border: 1px solid #26384c;
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .info-card h3 {
+            margin-bottom: 20px;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .account-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 13px 0;
+            border-bottom: 1px solid #26384c;
+            font-size: 13px;
+        }
+
+        .account-row span:first-child {
+            color: #91a2b6;
+        }
+
+        .account-row span:last-child {
+            font-weight: 600;
+        }
+
+        .section-heading {
+            margin: 42px 0 20px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .action-card {
+            background: #111f30;
+            border: 1px solid #26384c;
+            padding: 25px;
+            border-radius: 17px;
+            transition: 0.25s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            border-color: #a6f3d0;
+        }
+
+        .action-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #1c3d3a;
+            color: #a6f3d0;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .action-card h3 {
+            margin-bottom: 7px;
+        }
+
+        .action-card p {
+            color: #91a2b6;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .action-card button {
+            width: 100%;
+            border: none;
+            background: #a6f3d0;
+            color: #09251c;
+            font-weight: 700;
+            padding: 12px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .action-card button:hover {
+            background: #7de2b8;
+        }
+
+        .transactions {
+            background: #111f30;
+            border: 1px solid #26384c;
+            border-radius: 17px;
+            overflow: hidden;
+        }
+
+        .transaction-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 18px 22px;
+            border-bottom: 1px solid #26384c;
+            font-size: 13px;
+        }
+
+        .transaction-row:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-type {
+            color: #a6f3d0;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            padding: 25px;
+            color: #91a2b6;
+            text-align: center;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000b;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 410px;
+            padding: 30px;
+            border-radius: 18px;
+            background: #132338;
+            border: 1px solid #34465a;
+        }
+
+        .modal-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .modal-box label {
+            display: block;
+            color: #b4c1d0;
+            margin: 15px 0 8px;
+            font-size: 13px;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #34465a;
+            border-radius: 9px;
+            background: #091727;
+            color: white;
+            outline: none;
+        }
+
+        .modal-box input:focus {
+            border-color: #a6f3d0;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .confirm-btn {
+            background: #a6f3d0;
+            color: #09251c;
+        }
+
+        .cancel-btn {
+            background: #34465a;
+            color: white;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #a6f3d0;
+        }
+
+        footer {
+            text-align: center;
+            color: #728399;
+            padding: 30px 15px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .balance-amount {
+                font-size: 30px;
+            }
+
+            .status {
+                display: none;
+            }
+
+            .topbar {
+                padding: 0 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="topbar">
+        <a href="index.html" class="brand">
+            <span class="brand-mark">N</span>
+            <span>NOVA<span class="brand-light">BANK</span></span>
+        </a>
+
+        <div class="top-right">
+            <span class="status">● ACCOUNT ACTIVE</span>
+            <button class="logout-btn" onclick="logout()">Logout ↗</button>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Welcome -->
+        <section class="welcome">
+            <h1>Welcome to your Dashboard 👋</h1>
+            <p>Manage your money easily with NovaBank ATM.</p>
+        </section>
+
+        <!-- Account Overview -->
+        <section class="dashboard-grid">
+
+            <div class="balance-card">
+                <p class="balance-label">Available Account Balance</p>
+
+                <div class="balance-amount" id="balance">
+                    ₹25,000.00
+                </div>
+
+                <div class="account-info">
+                    ACCOUNT NUMBER
+                    <strong id="display-account">1001001001</strong>
+                </div>
+
+                <div class="card-chip">▣</div>
+            </div>
+
+            <div class="info-card">
+                <h3>Account Details</h3>
+
+                <div class="account-row">
+                    <span>Account Holder</span>
+                    <span id="user-name">NovaBank Customer</span>
+                </div>
+
+                <div class="account-row">
+                    <span>Account Number</span>
+                    <span id="account-number">1001001001</span>
+                </div>
+
+                <div class="account-row">
+                    <span>Account Type</span>
+                    <span>Savings</span>
+                </div>
+
+                <div class="account-row">
+                    <span>Account Status</span>
+                    <span style="color:#a6f3d0;">Active</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Banking Actions -->
+        <h2 class="section-heading">ATM Services</h2>
+
+        <section class="actions">
+
+            <div class="action-card">
+                <div class="action-icon">↓</div>
+                <h3>Deposit Money</h3>
+                <p>Add money to your bank account.</p>
+                <button onclick="openModal('deposit')">
+                    Deposit Now →
+                </button>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">↑</div>
+                <h3>Withdraw Money</h3>
+                <p>Withdraw money from your account.</p>
+                <button onclick="openModal('withdraw')">
+                    Withdraw Now →
+                </button>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">◷</div>
+                <h3>Transactions</h3>
+                <p>View your recent account transactions.</p>
+                <button onclick="loadTransactions()">
+                    View History →
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Transaction History -->
+        <h2 class="section-heading">Recent Transactions</h2>
+
+        <section class="transactions" id="transactionList">
+            <div class="empty-state">
+                Your transactions will appear here.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Deposit / Withdraw Modal -->
+    <div class="modal" id="transactionModal">
+
+        <div class="modal-box">
+
+            <h2 id="modalTitle">Deposit Money</h2>
+
+            <form id="transactionForm">
+
+                <label for="amount">Enter Amount (₹)</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    min="1"
+                    step="0.01"
+                    placeholder="Enter amount"
+                    required
+                >
+
+                <p id="message"></p>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="confirm-btn">
+                        Confirm
+                    </button>
+
+                    <button type="button" class="cancel-btn" onclick="closeModal()">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 NovaBank ATM Simulation | Java + Spring Boot + MySQL
+    </footer>
+
+   <script src="script.js"></script>
+</body>
+</html>
