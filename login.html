@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | NovaBank ATM</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="app-page">
+
+    <!-- Background Effects -->
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <!-- Navigation -->
+    <nav class="topbar">
+
+        <a class="brand" href="index.html">
+            <span class="brand-mark">N</span>
+            <span>NOVA<span class="brand-light">BANK</span></span>
+        </a>
+
+        <div class="nav-right">
+            <span class="secure-label">
+                <i></i>
+                SECURE ATM LOGIN
+            </span>
+
+            <a class="back-link" href="index.html">
+                ← Back Home
+            </a>
+        </div>
+
+    </nav>
+
+    <!-- Main Login Section -->
+    <main class="auth-layout">
+
+        <!-- Left Side Content -->
+        <section class="auth-side">
+
+            <p class="eyebrow">WELCOME BACK</p>
+
+            <h1>
+                Your money.<br>
+                Your control.<br>
+                <span>Your freedom.</span>
+            </h1>
+
+            <p>
+                Welcome to NovaBank ATM. Access your account,
+                manage your balance, and complete transactions
+                through our simple and secure ATM simulation.
+            </p>
+
+            <div class="side-note">
+
+                <span class="shield">✦</span>
+
+                <div>
+                    <strong>Secure Banking Experience</strong>
+                    <small>
+                        Your PIN is verified by our Java backend.
+                    </small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Login Card -->
+        <section class="auth-card">
+
+            <div class="auth-icon">↗</div>
+
+            <p class="eyebrow">NOVA ATM TERMINAL</p>
+
+            <h2>Sign in to your account</h2>
+
+            <p class="muted">
+                Enter your account details to continue.
+            </p>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+
+                <label for="account">
+                    Account Number
+                </label>
+
+                <input
+                    type="text"
+                    id="account"
+                    name="account"
+                    placeholder="Enter account number"
+                    value="1001001001"
+                    inputmode="numeric"
+                    autocomplete="username"
+                    maxlength="20"
+                    required
+                >
+
+                <label for="pin">
+                    ATM PIN
+                </label>
+
+                <input
+                    type="password"
+                    id="pin"
+                    name="pin"
+                    placeholder="Enter your 4-digit PIN"
+                    inputmode="numeric"
+                    autocomplete="current-password"
+                    maxlength="4"
+                    pattern="[0-9]{4}"
+                    required
+                >
+
+                <!-- Error Message -->
+                <p id="loginError" class="error-message"></p>
+
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    class="primary-btn full-btn"
+                >
+                    Login Securely
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <!-- Demo Credentials -->
+            <div class="demo-hint">
+
+                <strong>Demo Login Credentials</strong>
+
+                <span>
+                    Account Number: 1001001001
+                </span>
+
+                <span>
+                    ATM PIN: 1234
+                </span>
+
+            </div>
+
+            <p class="muted" style="text-align:center; margin-top:20px; font-size:10px;">
+                <span style="color:#a6f3d0;">●</span>
+                Protected demo environment
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <span>
+            © 2026 NovaBank ATM Simulation
+        </span>
+
+        <span>
+            Educational Project | Java + MySQL
+        </span>
+
+    </footer>
+
+    <!-- JavaScript -->
+   <script src="script.js"></script>
+
+</body>
+</html>
